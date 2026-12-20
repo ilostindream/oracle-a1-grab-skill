@@ -1,0 +1,20 @@
+# Secrets and account-specific state: never commit these.
+.sendkey
+config.env
+oci/
+*.pem
+*.key
+
+# Runtime state
+result.json
+discover_cache.json
+backoff-until
+last-attempt
+run.lock
+exception-marker
+.notified-success
+.notified-fatal
+*.log
+*.log.*
+__pycache__/
+venv/

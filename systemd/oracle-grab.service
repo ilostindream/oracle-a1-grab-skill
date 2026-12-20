@@ -1,0 +1,12 @@
+[Unit]
+Description=Oracle Cloud A1 capacity grab (one attempt)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust User and WorkingDirectory to where you cloned the repo.
+User=ubuntu
+WorkingDirectory=/opt/oracle-grab
+ExecStart=/opt/oracle-grab/scripts/run_once.sh
+TimeoutStartSec=120

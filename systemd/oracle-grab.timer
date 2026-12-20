@@ -1,0 +1,14 @@
+[Unit]
+Description=Retry Oracle A1 launch every 150 seconds
+
+[Timer]
+# 150s is calibrated, not arbitrary: in 2300+ real attempts, gaps under
+# 120s triggered HTTP 429 in 8/19 cases; 150s keeps density high without
+# feeding the rate limiter. Do not lower this to chase density.
+OnBootSec=60
+OnUnitActiveSec=150
+AccuracySec=5
+Unit=oracle-grab.service
+
+[Install]
+WantedBy=timers.target
